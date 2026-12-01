@@ -1,0 +1,54 @@
+{
+  "name": "gyvar-node-sdk",
+  "version": "0.0.0",
+  "description": "Official Node.js SDK for the Gyvar payments API: Ed25519 request signing, typed /v1 resources, and webhook verification.",
+  "license": "UNLICENSED",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "keywords": [
+    "gyvar",
+    "payments",
+    "bitcoin",
+    "stablecoin",
+    "ed25519",
+    "api"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OWNER/gyvar-node-sdk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/OWNER/gyvar-node-sdk/issues"
+  },
+  "homepage": "https://github.com/OWNER/gyvar-node-sdk#readme",
+  "scripts": {
+    "clean": "rm -rf dist .test-build",
+    "build": "npm run clean && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "tsc -p tsconfig.test.json && node --test --test-reporter=spec \".test-build/test/*.test.js\"",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build",
+    "pack:check": "npm pack --dry-run"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  }
+}

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.test-build/
+coverage/
+*.log
+.DS_Store
+.env
+.env.*
+# Never commit a private key, even a throwaway one.
+*.pem
+*.key
+gyvar-keygen-output*
