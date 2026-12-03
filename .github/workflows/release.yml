@@ -33,10 +33,11 @@ jobs:
       id-token: write
     steps:
       - uses: actions/checkout@v4
+      # Node 24 is needed for the current npm CLI. No registry-url here: it would
+      # write a placeholder token and stop npm from using trusted publishing.
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
-          registry-url: https://registry.npmjs.org
+          node-version: 24
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
