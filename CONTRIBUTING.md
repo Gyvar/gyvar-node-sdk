@@ -35,6 +35,18 @@ feat!: rename balances.list to balances.all
 
 Nobody runs `npm version` or `npm publish` by hand.
 
+## First release
+
+The first release is `0.0.1`. The release-please manifest stays at `0.0.0` because nothing has been
+released yet. The first release PR therefore reads `feat:` as `0.1.0`. To get `0.0.1`, add this
+line to the PR description before squash-merging it, so it lands in the commit body:
+
+```
+Release-As: 0.0.1
+```
+
+Check the release PR's title says `0.0.1` before you merge it.
+
 ## Pre-1.0 policy
 
 While the version is `0.x`, a breaking change bumps the **minor** version, not the major
@@ -61,6 +73,28 @@ These are repo and npm settings a maintainer must do once. Nothing here can be a
 3. **Protect `main`.** Require the `PR title` and `CI` checks before merge, so the release tooling
    always sees a valid commit title.
 4. Confirm the **npm package name** (`gyvar-node-sdk`) and the GitHub owner in `package.json`.
+
+## Branches and protection
+
+`main` is the only long-lived branch. There is no `dev` branch.
+
+- Work on a short-lived branch off `main`, then open a PR. Don't push to `main` directly.
+- PRs are **squash-merged**, so the PR title becomes the commit message. See
+  [Commit and PR titles](#commit-and-pr-titles).
+- Delete the branch after merge.
+
+Settings to apply to `main` once the repository is on GitHub (Settings, then Branches, then a rule
+for `main`):
+
+- Require a pull request before merging, with at least one approval.
+- Require status checks to pass before merging:
+  - `CI / test (18)`, `CI / test (20)` and `CI / test (22)`
+  - `PR title / title`
+- Require branches to be up to date before merging.
+- Require linear history, and allow only squash merges.
+- Block force pushes and branch deletion.
+
+The release PR goes through the same rules as any other PR.
 
 ## Local checks
 

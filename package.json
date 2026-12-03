@@ -1,6 +1,6 @@
 {
   "name": "gyvar-node-sdk",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "description": "Official Node.js SDK for the Gyvar payments API: Ed25519 request signing, typed /v1 resources, and webhook verification.",
   "license": "UNLICENSED",
   "private": true,
