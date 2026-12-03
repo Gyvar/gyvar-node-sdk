@@ -41,7 +41,7 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
-      # Fails on purpose while package.json still has "private": true. Remove that flag at first release.
+      # Trusted publishing needs a recent npm CLI. Node 20 ships an older one.
+      - run: npm install -g npm@latest && npm --version
+      # No token: npm trusts this workflow via OIDC (id-token: write above).
       - run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
