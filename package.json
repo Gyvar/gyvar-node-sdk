@@ -1,5 +1,5 @@
 {
-  "name": "gyvar-node-sdk",
+  "name": "@gyvar/node-sdk",
   "version": "0.0.1",
   "description": "Official Node.js SDK for the Gyvar payments API: Ed25519 request signing, typed /v1 resources, and webhook verification.",
   "license": "UNLICENSED",
@@ -32,12 +32,12 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/OWNER/gyvar-node-sdk.git"
+    "url": "git+https://github.com/Gyvar/gyvar-node-sdk.git"
   },
   "bugs": {
-    "url": "https://github.com/OWNER/gyvar-node-sdk/issues"
+    "url": "https://github.com/Gyvar/gyvar-node-sdk/issues"
   },
-  "homepage": "https://github.com/OWNER/gyvar-node-sdk#readme",
+  "homepage": "https://github.com/Gyvar/gyvar-node-sdk#readme",
   "scripts": {
     "clean": "rm -rf dist .test-build",
     "build": "npm run clean && tsc -p tsconfig.build.json",

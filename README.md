@@ -1,4 +1,4 @@
-# gyvar-node-sdk
+# @gyvar/node-sdk
 
 The official Node.js SDK for the Gyvar payments API. Use it to receive Bitcoin and stablecoin
 payments, read your transactions and balances, and check payout status from your own server.
@@ -32,13 +32,13 @@ payments, read your transactions and balances, and check payout status from your
 The package is not on npm yet. Until the first release, install it from the repository:
 
 ```sh
-npm install git+https://github.com/OWNER/gyvar-node-sdk.git
+npm install git+https://github.com/Gyvar/gyvar-node-sdk.git
 ```
 
 Once it is published, the install is:
 
 ```sh
-npm install gyvar-node-sdk
+npm install @gyvar/node-sdk
 ```
 
 ---
@@ -99,7 +99,7 @@ export GYVAR_PRIVATE_KEY="base64-private-key-from-step-1"
 ### 5. Make your first call
 
 ```js
-import { Gyvar } from 'gyvar-node-sdk';
+import { Gyvar } from '@gyvar/node-sdk';
 
 const gyvar = new Gyvar({
   keyId: process.env.GYVAR_KEY_ID,
@@ -323,7 +323,7 @@ Every non-2xx response throws `GyvarError`. Branch on `code`, not on `message`. 
 and can change. The code is a stable contract.
 
 ```js
-import { GyvarError } from 'gyvar-node-sdk';
+import { GyvarError } from '@gyvar/node-sdk';
 
 try {
   await gyvar.transactions.list();
@@ -371,7 +371,7 @@ needs the **raw** request body, so read the body before any JSON parser touches 
 
 ```js
 import express from 'express';
-import { verifyWebhook, WebhookSignatureError } from 'gyvar-node-sdk';
+import { verifyWebhook, WebhookSignatureError } from '@gyvar/node-sdk';
 
 const app = express();
 
