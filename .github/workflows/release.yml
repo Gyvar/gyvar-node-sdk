@@ -44,4 +44,13 @@ jobs:
       # Trusted publishing needs a recent npm CLI. Node 20 ships an older one.
       - run: npm install -g npm@latest && npm --version
       # No token: npm trusts this workflow via OIDC (id-token: write above).
-      - run: npm publish --provenance --access public
+      # Skip versions already on npm, so a manual first publish or a re-run doesn't fail the job.
+      - name: Publish unless this version is already on npm
+        run: |
+          NAME=$(node -p "require('./package.json').name")
+          VERSION=$(node -p "require('./package.json').version")
+          if npm view "$NAME@$VERSION" version >/dev/null 2>&1; then
+            echo "$NAME@$VERSION is already published; skipping."
+          else
+            npm publish --provenance --access public
+          fi
