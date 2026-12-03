@@ -70,7 +70,7 @@ These are repo and npm settings a maintainer must do once. Nothing here can be a
 1. **Remove `"private": true`** from `package.json`. The publish job deliberately fails while it's set.
 2. **Set up npm trusted publishing** for this repo and the `release.yml` workflow. Alternatively, add
    an `NPM_TOKEN` repository secret and drop the `id-token` permission.
-3. **Protect `main`.** Require the `PR title` and `CI` checks before merge, so the release tooling
+3. **Protect `main`.** Require the `title`, `test (18)`, `test (20)` and `test (22)` checks before merge, so the release tooling
    always sees a valid commit title.
 4. Confirm the **npm package name** (`gyvar-node-sdk`) and the GitHub owner in `package.json`.
 
@@ -86,12 +86,13 @@ These are repo and npm settings a maintainer must do once. Nothing here can be a
 Settings to apply to `main` once the repository is on GitHub (Settings, then Branches, then a rule
 for `main`):
 
-- Require a pull request before merging, with at least one approval.
+- Require a pull request before merging. Approvals are not required while there is one maintainer,
+  because GitHub doesn't let an author approve their own PR. Add an approval once there's a second maintainer.
 - Require status checks to pass before merging:
-  - `CI / test (18)`, `CI / test (20)` and `CI / test (22)`
-  - `PR title / title`
+  - `test (18)`, `test (20)` and `test (22)`
+  - `title`
 - Require branches to be up to date before merging.
-- Require linear history, and allow only squash merges.
+- Require linear history, and allow only squash merges. Delete branches on merge.
 - Block force pushes and branch deletion.
 
 The release PR goes through the same rules as any other PR.
