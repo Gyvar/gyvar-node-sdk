@@ -72,7 +72,7 @@ These are repo and npm settings a maintainer must do once. Nothing here can be a
    an `NPM_TOKEN` repository secret and drop the `id-token` permission.
 3. **Protect `main`.** Require the `title`, `test (18)`, `test (20)` and `test (22)` checks before merge, so the release tooling
    always sees a valid commit title.
-4. Confirm the **npm package name** (`gyvar-node-sdk`) and the GitHub owner in `package.json`.
+4. Confirm the **npm package name** (`@gyvar/node-sdk`) and the GitHub owner in `package.json`.
 
 ## Branches and protection
 
