@@ -69,10 +69,12 @@ Store the private key the way you store a database password. Never commit it to 
 
 ### 2. Find your server's egress address
 
-Gyvar only accepts requests from IP addresses you approve. Find the address your server uses:
+A key that only reads and receives works from any address, so you can skip this step. A key with
+`virtual_accounts` authenticates only from the IP addresses you list against it. To find the address
+your server uses:
 
 ```sh
-curl https://api.gyvar.com/api/ip
+curl https://api.gyvar.com/v1/ip
 # {"data":{"ip":"203.0.113.10", ...}}
 ```
 
@@ -84,7 +86,7 @@ a NAT or a shared pool, the address can change. Check it again before you go liv
 In the Gyvar dashboard, open your project's **API keys** and create a key with:
 
 - the **public key** from step 1,
-- the **IP address** from step 2,
+- the **IP address** from step 2, if your key needs one,
 - the **capabilities** you need (see [Keys and capabilities](#keys-and-capabilities)).
 
 Gyvar gives you a key id that starts with `gyv_k_sandbox_`.
@@ -110,7 +112,7 @@ const me = await gyvar.whoami();
 console.log(me); // which key you authenticated as, and its capabilities
 ```
 
-`whoami()` moves no money. If it works, your keys, IP address and signing are all correct, and you
+`whoami()` moves no money. If it works, your key, signing and any IP allowlist are all correct, and you
 can move on. If it fails, read the [error code](#errors): most first-run failures are
 `ip_not_allowed` (step 2) or `signature_invalid` (a wrong private key).
 
@@ -131,7 +133,7 @@ of **capabilities** that decide what it may do. Capabilities are set when the ke
 | `money` | Move money out. Not used by this SDK. |
 
 A call that needs a capability the key lacks returns `403` with code `capability_required`. Grant
-the capability in the dashboard, or create a new key. Keys cannot be widened in place.
+the capability on the key in the dashboard. You do not need to create a new key.
 
 ### Modes: sandbox and live
 
@@ -420,7 +422,7 @@ server allows.
 
 Test everything in sandbox first. Then:
 
-1. **Create a live key** in the dashboard. It needs its own public key and IP allowlist. A live key
+1. **Create a live key** in the dashboard. It needs its own public key, and its own IP allowlist if it uses one. A live key
    doesn't inherit anything from your sandbox key.
 2. **Set live environment variables** in a separate environment. Don't reuse sandbox secrets.
 3. **Use separate idempotency keys** for live. Never share one with sandbox.

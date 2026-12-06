@@ -139,12 +139,12 @@ for (const route of ROUTES) {
   });
 }
 
-test('myEgressIp: unauthenticated GET /api/ip returns the address', async () => {
+test('myEgressIp: unauthenticated GET /v1/ip returns the address', async () => {
   const { fn, calls } = fakeFetch(() => ({ status: 200, body: { data: { ip: '203.0.113.10' } } }));
   const gyvar = new Gyvar({ keyId: KEY_ID, privateKey: PRIVATE_KEY, fetch: fn });
 
   assert.equal(await gyvar.myEgressIp(), '203.0.113.10');
-  assert.equal(calls[0]?.url, 'https://api.gyvar.com/api/ip');
+  assert.equal(calls[0]?.url, 'https://api.gyvar.com/v1/ip');
   assert.equal(calls[0]?.headers['X-Gyvar-Key'], undefined, 'no key is sent to the IP endpoint');
 });
 

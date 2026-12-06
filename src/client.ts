@@ -148,8 +148,8 @@ export class Gyvar {
    * it before you can create a key that is IP-bound.
    */
   async myEgressIp(): Promise<string> {
-    const res = await this.#fetch(`${this.#baseUrl}/api/ip`);
-    if (!res.ok) throw new GyvarError(res.status, 'ip_lookup_failed', `GET /api/ip returned ${res.status}`);
+    const res = await this.#fetch(`${this.#baseUrl}/v1/ip`);
+    if (!res.ok) throw new GyvarError(res.status, 'ip_lookup_failed', `GET /v1/ip returned ${res.status}`);
     const body = parseBody(await res.text(), res.status) as { data?: { ip?: string } } | undefined;
     return body?.data?.ip ?? '';
   }
