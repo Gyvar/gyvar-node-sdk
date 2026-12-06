@@ -5,7 +5,7 @@ payments, read your transactions and balances, and check payout status from your
 
 - Requires **Node.js 18.18** or later. No runtime dependencies.
 - Written in TypeScript; ships type declarations.
-- **Pre-release.** Not yet published to npm. See [Install](#install).
+- **Pre-release.** Version `0.x`: the API may still change. See [Install](#install).
 
 > Gyvar is a Bitcoin and stablecoin payments product. Money moves from a Bitcoin or stablecoin balance
 > to a local destination. This SDK covers the receiving side and status reads. Creating payouts is not
@@ -28,14 +28,6 @@ payments, read your transactions and balances, and check payout status from your
 ---
 
 ## Install
-
-The package is not on npm yet. Until the first release, install it from the repository:
-
-```sh
-npm install git+https://github.com/Gyvar/gyvar-node-sdk.git
-```
-
-Once it is published, the install is:
 
 ```sh
 npm install @gyvar/node-sdk
